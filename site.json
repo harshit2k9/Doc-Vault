@@ -1,0 +1,8 @@
+{
+  "siteId": "5d7c9a2e-4b61-4f83-9a10-2c6e8f4b7d31",
+  "name": "doc-vault",
+  "manifest": "freebuff-site.json",
+  "previewUrl": "https://doc-vault-3et311-preview.freebuff.site",
+  "productionUrl": "https://doc-vault-3et311.freebuff.site",
+  "requestedHost": "doc-vault.freebuff.site"
+}
