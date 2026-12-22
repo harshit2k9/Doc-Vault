@@ -5,20 +5,14 @@ export default defineConfig({
   plugins: [react()],
   server: {
     host: '0.0.0.0',
-    port: 5173,
-    proxy: {
-      '/api': {
-        target: 'http://backend:8000',
-        changeOrigin: true,
-      },
-      '/admin': {
-        target: 'http://backend:8000',
-        changeOrigin: true,
-      },
-      '/health': {
-        target: 'http://backend:8000',
-        changeOrigin: true,
-      },
-    },
+    port: 3000,
+  },
+  preview: {
+    host: '0.0.0.0',
+    port: 3000,
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
   },
 })

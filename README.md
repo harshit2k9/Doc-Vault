@@ -1,165 +1,180 @@
-# 🚀 SIH 2026 Project: Secure Digital Document Management System for Legal and Investigation Documents
+# Doc-Vault — Secure Digital Document Management System
 
-[![SIH 2026](https://img.shields.io/badge/Smart%20India%20Hackathon-2026-blue.svg)](https://sih.gov.in)
-[![Build Status](https://img.shields.io/badge/Status-In%20Development-green.svg)](#)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg?logo=docker&logoColor=white)](#)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg?logo=fastapi&logoColor=white)](#)
-[![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB.svg?logo=react&logoColor=black)](#)
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1.svg?logo=postgresql&logoColor=white)](#)
+A secure document management system for legal and investigation records: FIRs, case reports, evidence records,
+forensic reports, witness statements, charge sheets, court filings, legal notices and judgments.
 
----
+- **Web app (React + Vite + TypeScript):** deployed on Freebuff Sites at <https://doc-vault-3et311.freebuff.site>
+- **Android app (React Native + Expo):** source in [`mobile/`](mobile/)
+- **Backend:** Supabase (Postgres + Row Level Security, Auth, private Storage, RPC functions)
 
-## 📌 Project Overview
+> The requested hostname `doc-vault.freebuff.site` was not available to Freebuff Sites for this account; the site
+> named `doc-vault` was created with the assigned URL shown above (site id `5d7c9a2e-4b61-4f83-9a10-2c6e8f4b7d31`,
+> also stored in [`site.json`](site.json)).
 
-* **Project Name:** Secure Digital Document Management System for Legal and Investigation Documents
-* **Project Code:** 26190
-* **Category:** Blockchain & Cybersecurity
+## Features
 
-### 📝 Project Description
-As the volume of legal and investigation-related data continues to grow, there is an increasing need for a secure, centralized, and intelligent document management system that ensures data integrity, accessibility, confidentiality, and efficient case management. Modern technologies such as Cloud Computing, Artificial Intelligence (AI), Blockchain, Digital Signatures, and Secure Access Control can significantly improve the management and security of legal and investigative documents. We need to develop a Secure Digital Document Management System (DMS) that enables law enforcement agencies, legal institutions, and investigative departments to securely store, organize, manage, retrieve, and share sensitive legal and investigation documents.
-* **Project Code:** SIH26190
-* **Category:** Software: Blockchain & Cybersecurity
+| Area | What it does |
+| --- | --- |
+| Secure access | Supabase Auth email/password, optional TOTP two-factor authentication, admin approval workflow, account suspend/reject, session checks on every request |
+| Role + clearance RBAC | 9 roles, clearance levels L1–L5, department scoping, case teams (lead / member / observer) enforced in Postgres with RLS |
+| Documents | Case-linked documents, unlimited versions, SHA-256 checksum of every file computed on the client before upload, private storage bucket with path-level policies |
+| Integrity | Digital signature records bound to a version checksum, on-demand integrity verification RPC, tamper-evident hash-chained audit log with chain verification |
+| Evidence & custody | Evidence register per case with custodian tracking and custody transfer RPC |
+| Collaboration | Sharing documents with users/departments with view/download permissions, expiry and revoke; public publishing of L1 records (judgments, notices) |
+| Audit | Every sensitive action is appended to `audit_logs` through a hash chain; auditors and admins can read and verify the chain |
+| Search | Server-side document search across accessible documents (web), client-side filter (Android) |
+| Forgot password | `resetPasswordForEmail` flow on web (`/forgot-password` → email link → `/reset-password`) and on Android login (email link opens the website reset page) |
+| Android app | Login + MFA, pending-account screen, dashboard, cases, case detail with evidence, documents, document detail (open via 5-minute signed URL, sign, verify integrity, versions), upload with on-device SHA-256 hashing, profile/security, sign out, change server |
 
-### 📝 Project Description
+## Tech stack
 
-• Background Law enforcement agencies, courts, legal departments, and investigative organizations handle vast amounts of sensitive documents throughout the lifecycle of a case. These documents may include:
-• FIRs and police reports
-• Investigation records
-• Witness statements
-• Charge sheets
-• Court filings
-• Evidence records
-• Forensic reports
-• Legal notices and judgments Many organizations still rely on paper-based systems or fragmented digital storage solutions. This often leads to challenges such as:
-• Difficulty in locating documents quickly
-• Unauthorized access to confidential information
-• Document tampering risks
-• Lack of version control
-• Inefficient collaboration between departments
-• Delays in legal and investigative processes
-• Poor auditability and compliance tracking As the volume of legal and investigation-related data continues to grow,there is an increasing need for a secure, centralized, and intelligent document management system that ensures data integrity, accessibility,confidentiality, and efficient case management.Modern technologies such as Cloud Computing, Artificial Intelligence (AI), Blockchain, Digital Signatures, and Secure Access Control can significantly improve the management and security of legal and investigative documents.
-• Description The objective is to develop a Secure Digital Document Management System (DMS) that enables law enforcement agencies, legal institutions, and investigative departments to securely store, organize, manage,retrieve, and share sensitive legal and investigation documents.
+| Layer | Technology |
+| --- | --- |
+| Web | React 19, Vite 8, TypeScript, React Router 7, `@supabase/supabase-js` v2 (PKCE), `lucide-react` |
+| Website hosting | Freebuff Sites Worker (`frontend/worker.js`) serving the built SPA from `frontend/dist` with history fallback |
+| Backend | Supabase Postgres 17 with RLS, Supabase Auth, Supabase Storage bucket `documents` (private) |
+| Android | React Native 0.88, Expo SDK 58, TypeScript, `@supabase/supabase-js`, AsyncStorage session storage, `expo-crypto`, `expo-document-picker`, `expo-file-system` |
+| DB tooling | Node `pg` script (`scripts/apply-migrations.mjs`) with automatic Supabase pooler fallback |
 
-The system should:
+## Repository layout
 
-• Digitize and centralize document storage.
-• Ensure secure access and confidentiality.
-• Prevent unauthorized modifications.
-• Maintain a complete audit trail of document activities.
-• Enable efficient document search and retrieval.
-• Support collaboration among authorized stakeholders.
-• Ensure compliance with legal and regulatory requirements.
-
-The challenge is to create a secure, scalable, and intelligent platform that streamlines document handling while preserving legal validity and evidentiary integrity.
-
-• Expected Solution Develop a system to monitor and manage police assets throughout their lifecycle.
-
----
-
-## ✨ Key Features
-
-* **Digitized & Centralized Storage:** Centralized document repository with encrypted storage at rest.
-* **Role-Based Access Control (RBAC):** Granular authorization and access control ensuring strict document confidentiality.
-* **Tamper-Evident Integrity:** Immutable logging and cryptographic verification to prevent unauthorized modifications.
-* **Complete Audit Trail:** Real-time tracking and logging of all document activities, access attempts, and edits.
-* **Intelligent Search & Retrieval:** Indexed search functionality for rapid access to critical case files.
-* **Collaborative & Secure Sharing:** Cross-department collaboration tools designed for legal and investigative workflows.
-* **Regulatory Compliance:** Built to adhere to legal and regulatory data security standards.
-
----
-
----
-## 👥 Team Members & Roles
-
-| Name | Primary Role | Domain & Responsibilities |
-| :--- | :--- | :--- |
-| **Harshit Kumar** | 🌐 **Full Stack Development** | System integration, CI/CD, deployment infrastructure, container orchestration, and cross-tier feature bridging. |
-| **Hansika** | 🎨 **Frontend Lead** | User interfaces, document viewers, role-based dashboards, and client-side security. |
-| **Manas ** | ⚙️ **API Team** | REST API development, authentication, authorization, and storage engine implementation. |
-| **Hrishit Khurana** | ⚙️ **API Team** | REST API development, authentication, authorization, and storage engine implementation. |
-| **Akshat** | 💾 **Database Team** | Schema design, immutable logging, encryption at rest, and search indexing. |
-| **Ansh Goyal** | 💾 **Database Team** | Schema design, immutable logging, encryption at rest, and search indexing. |
-
----
-
-## 🚀 Quick Start Deployment
-
-### Prerequisites
-- Docker Engine 20.10+ or Docker Desktop
-- Docker Compose v2.0+ (or docker-compose v1.29+)
-- At least 4GB RAM available
-- 10GB free disk space
-
-### One-Command Deployment
-
-```bash
-# Clone the repository
-git clone https://github.com/harshit2k9/SIH-2026.git
-cd SIH-2026
-
-# Run the automated deployment script
-./deploy.sh
+```
+frontend/                 React + Vite web app
+  src/lib/                supabase client, auth provider, typed API wrapper, types, utils
+  src/components/         Layout, AuthShell, UI primitives
+  src/pages/              Landing, Login, Register, ForgotPassword, ResetPassword, Mfa, SetupScreen,
+                          Dashboard, Cases, CaseDetail, Documents, DocumentDetail, Upload, Search,
+                          Shared, Audit, Admin, Security, Profile
+  worker.js               Worker: SPA fallback + optional runtime config injection
+  .env.example            Build-time env template
+mobile/                   Expo Android app (source in App.tsx and src/)
+supabase/migrations/      0001 schema, 0002 security (functions, RLS, storage, RPCs, grants), 0003 seed
+scripts/                  apply-migrations.mjs, pooler.mjs
+freebuff-site.json        Freebuff Sites manifest
+site.json                 Freebuff Sites id and URLs
 ```
 
-### Manual Deployment
+## Supabase setup
+
+1. Create a Supabase project (the one in use: `zltidfapjqssbpkpwjdl`, region `eu-west-3`).
+2. Apply the migrations, in name order:
+
+   ```bash
+   cd scripts && npm install
+   SUPABASE_DB_URL="postgresql://postgres:<password>@db.<ref>.supabase.co:5432/postgres" node apply-migrations.mjs
+   ```
+
+   - Use the **Session pooler** URI from Dashboard → Connect if your machine has no IPv6 route (the script also
+     falls back to the pooler automatically).
+   - Alternatively paste each file from `supabase/migrations/` into the Supabase SQL Editor and run them in order
+     (`0001` → `0002` → `0003`).
+3. Auth settings (Dashboard → Authentication):
+   - **URL Configuration → Redirect URLs:** add `https://doc-vault-3et311.freebuff.site/reset-password` (and
+     `http://localhost:3000/reset-password` for local development). Password reset links will not work until this
+     URL is allowed.
+   - **Providers → Email:** turn **Confirm email** off so seeded and newly registered demo accounts can sign in
+     immediately (new registrations are held as `pending` until an admin approves them anyway).
+   - **Multi-Factor Authentication:** enable TOTP if you want to demo the `/mfa` step and Security Center.
+4. Migration `0003_seed.sql` inserts reference departments, four demo cases, evidence items and nine demo accounts.
+   **Change or remove the demo accounts before any real use.**
+
+### Demo accounts (password `DocVault@2026`)
+
+| Email | Role | Clearance | Purpose |
+| --- | --- | --- | --- |
+| `admin@docvault.gov.in` | admin | L5 | Approvals, full access |
+| `io@docvault.gov.in` | io | L4 | Lead investigator, CIU case files |
+| `inspector@docvault.gov.in` | inspector | L4 | Station head, case 2 lead |
+| `forensic@docvault.gov.in` | forensic | L3 | Forensic reports, case member |
+| `legal@docvault.gov.in` | legal | L3 | Prosecutor, case member |
+| `judicial@docvault.gov.in` | judicial | L5 | Court records, observer |
+| `auditor@docvault.gov.in` | auditor | L5 | Read-only oversight + audit chain |
+| `public@docvault.gov.in` | public | L1 | Public judgments only |
+| `pending@docvault.gov.in` | io | — | Stays `pending` to demo admin approval |
+
+## Web app
 
 ```bash
-# Start all services
-docker compose up -d --build
-
-# View logs
-docker compose logs -f
+cd frontend
+npm install
+cp .env.example .env        # set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+npm run dev                 # http://localhost:3000
+npm run build               # tsc -b && vite build -> dist/
+npm run lint
 ```
 
-### Access the Application
+Environment variables (build time):
 
-Once deployment is complete:
+- `VITE_SUPABASE_URL` — `https://<ref>.supabase.co`
+- `VITE_SUPABASE_ANON_KEY` — the publishable/anon key (public by design; never put the `service_role` key here)
 
-| Service | URL | Description |
-|---------|-----|-------------|
-| **Frontend** | http://localhost:5173 | React + TypeScript UI |
-| **Backend API** | http://localhost:8000 | FastAPI REST API |
-| **API Docs** | http://localhost:8000/docs | Swagger/OpenAPI Documentation |
-| **MinIO Console** | http://localhost:9001 | Object Storage Management |
+Runtime fallback: if no build-time keys exist, the app shows a Setup screen where the URL and anon key can be entered
+and are kept in `localStorage`. `worker.js` can also inject `window.__DOCVAULT_CONFIG__` from Worker secrets named
+`SUPABASE_URL` and `SUPABASE_ANON_KEY` (Sites → Secrets).
 
-**Default MinIO Credentials:**
-- Username: `minio_admin`
-- Password: `minio_secure_password_2025`
+Deploy (Freebuff Sites):
 
----
+```bash
+cd frontend && VITE_SUPABASE_URL=... VITE_SUPABASE_ANON_KEY=... npm run build
+# then deploy freebuff-site.json with the sites tool (preview first, production needs publish)
+```
 
-## 🛠️ Tech Stack & Tools
+The current production build already has the project URL and publishable key baked in.
 
+## Android app (`mobile/`)
 
-* **Frontend:** React + TypeScript + Tailwind CSS
-* **Backend:** PostgreSQL
-* **API Calling:** FastAPI / Node Express
-* **DevOps & Tools:** Docker Compose
+React Native + Expo TypeScript app. It talks directly to the same Supabase project; all access rules are the same
+RLS policies and RPCs as the web app.
 
-* **Frontend:** 
-* **Backend:** 
-* **Core Logic / AI:** 
-* **DevOps & Tools:** 
----
+```bash
+cd mobile
+npm install
+cp .env.example .env        # optional: EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY
+npx expo start              # scan the QR code with Expo Go, or press "a" for an emulator
+npx tsc --noEmit            # typecheck
+npx expo export --platform android   # verify the production JS bundle builds
+```
 
-## 🏗️ Project Architecture
+- Without `EXPO_PUBLIC_*` variables the app opens a one-time **Connect Supabase** screen (project URL + anon key,
+  stored with AsyncStorage on the device).
+- To build an installable APK/AAB, use EAS:
 
-```text
-               ┌────────────────────────────────────────┐
-               │        Client Browser (Vite UI)        │
-               │         http://localhost:5173          │
-               └───────────────────┬────────────────────┘
-                                   │
-                                   │ REST API Calls
-                                   ▼
-               ┌────────────────────────────────────────┐
-               │       Python FastAPI Backend           │
-               │         http://backend:8000            │
-               └───────────────────┬────────────────────┘
-                                   │
-                                   │ SQL Queries
-                                   ▼
-               ┌────────────────────────────────────────┐
-               │         PostgreSQL Database            │
-               │         http://database:5432           │
-               └────────────────────────────────────────┘
+  ```bash
+  npx eas-cli@latest build -p android --profile preview   # APK for testing
+  npx eas-cli@latest build -p android --profile production
+  ```
+
+  `app.json` sets the Android package to `site.freebuff.docvault` and app name `Doc-Vault`.
+- The app icons are still the Expo template placeholders (`mobile/assets/`); replace them before a production release.
+- Forgot password on Android sends the reset email (redirect to the web `/reset-password` page) and the user completes
+  the reset in a browser.
+- Uploads from Android: the file is read from the document picker, SHA-256 is computed on the device with
+  `expo-crypto`, then the bytes are uploaded to the `documents` bucket at `cases/{caseId}/{docId}/v1/{file}` and
+  registered with the `create_document` RPC. Limit 50 MB.
+
+## Security model (summary)
+
+- **No service-role key anywhere on the client.** All access goes through the anon/publishable key and the signed-in
+  user's JWT.
+- **SECURITY DEFINER helper functions** (`app_is_active`, `app_role`, `app_clearance`, `app_department`,
+  `can_view_case`, `can_manage_case`, `can_upload_to_case`, `can_view_document`, `can_download_document`,
+  `can_act_on_document`, `can_view_evidence`, …) drive every RLS policy, so policies never recurse.
+- **Views** `v_documents` and `v_cases` are `security_barrier` with explicit predicates; documents are only visible
+  to active users who own/collaborate on the case, admins, auditors, or recipients of a share / public L1 publication.
+- **Storage:** bucket `documents` is private. Object paths are `cases/{caseId}/{documentId}/v{n}/{file}`; storage
+  policies require `can_view_document` / `can_upload_to_case` and a valid version segment.
+- **RPCs:** `create_document`, `add_document_version`, `sign_document_version`, `verify_document_integrity`,
+  `transfer_evidence_custody`, `admin_update_user`, `log_activity`, `verify_audit_chain`.
+- **Audit hash chain:** triggers write `audit_logs` rows whose `entry_hash` includes the previous entry hash;
+  `verify_audit_chain()` recomputes the chain.
+- **Integrity:** every uploaded version stores a SHA-256 checksum computed before upload. File downloads use
+  short-lived signed URLs (5 minutes). Signatures bind signer, version, checksum and timestamp; verification checks
+  the checksum and signature hash.
+
+## Known limitations / next steps
+
+- Run the migrations (step 2 above) before signing in; until then Auth works but the app tables do not exist.
+- Replace or disable the seeded demo accounts and the shared demo password for any non-demo deployment.
+- Sample document files are not seeded; upload real PDFs/documents from the web or Android app to demo the flow.
+- The Android icons/splash are template placeholders, and no APK has been built here (EAS build is a cloud step).
+- Deep-link password reset inside the Android app is not implemented; the email link opens the web reset page.
