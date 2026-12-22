@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Doc-Vault",
+    "slug": "doc-vault",
+    "scheme": "docvault",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#070c17",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#070c17"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "site.freebuff.docvault"
+    },
+    "android": {
+      "package": "site.freebuff.docvault",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#070c17",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": ["expo-document-picker"]
+  }
+}
