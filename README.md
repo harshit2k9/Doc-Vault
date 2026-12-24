@@ -56,7 +56,7 @@ site.json                 Freebuff Sites id and URLs
 
 ## Supabase setup
 
-1. Create a Supabase project (the one in use: `zltidfapjqssbpkpwjdl`, region `eu-west-3`).
+1. Create your own Supabase project and use its project URL and publishable key in your local environment. Do not assume the maintainer's hosted demo project is available for your deployment.
 2. Apply the migrations, in name order:
 
    ```bash
@@ -72,25 +72,14 @@ site.json                 Freebuff Sites id and URLs
    - **URL Configuration → Redirect URLs:** add `https://doc-vault-3et311.freebuff.site/reset-password` (and
      `http://localhost:3000/reset-password` for local development). Password reset links will not work until this
      URL is allowed.
-   - **Providers → Email:** turn **Confirm email** off so seeded and newly registered demo accounts can sign in
-     immediately (new registrations are held as `pending` until an admin approves them anyway).
+   - **Providers → Email:** keep email confirmation enabled for real deployments. If you need frictionless demo accounts, do so only in an isolated project containing synthetic records.
    - **Multi-Factor Authentication:** enable TOTP if you want to demo the `/mfa` step and Security Center.
 4. Migration `0003_seed.sql` inserts reference departments, four demo cases, evidence items and nine demo accounts.
    **Change or remove the demo accounts before any real use.**
 
-### Demo accounts (password `DocVault@2026`)
+### Seeded demonstration identities
 
-| Email | Role | Clearance | Purpose |
-| --- | --- | --- | --- |
-| `admin@docvault.gov.in` | admin | L5 | Approvals, full access |
-| `io@docvault.gov.in` | io | L4 | Lead investigator, CIU case files |
-| `inspector@docvault.gov.in` | inspector | L4 | Station head, case 2 lead |
-| `forensic@docvault.gov.in` | forensic | L3 | Forensic reports, case member |
-| `legal@docvault.gov.in` | legal | L3 | Prosecutor, case member |
-| `judicial@docvault.gov.in` | judicial | L5 | Court records, observer |
-| `auditor@docvault.gov.in` | auditor | L5 | Read-only oversight + audit chain |
-| `public@docvault.gov.in` | public | L1 | Public judgments only |
-| `pending@docvault.gov.in` | io | — | Stays `pending` to demo admin approval |
+The seed migration creates demonstration users with a shared, repository-documented password. The repository is public, so treat those identities as compromised examples: never reuse them in a live environment. Prefer a fresh Supabase project, remove or disable seeded identities before exposing the app, and provision unique credentials through the Auth dashboard. Do not publish working credentials in documentation.
 
 ## Web app
 
@@ -119,7 +108,7 @@ cd frontend && VITE_SUPABASE_URL=... VITE_SUPABASE_ANON_KEY=... npm run build
 # then deploy freebuff-site.json with the sites tool (preview first, production needs publish)
 ```
 
-The current production build already has the project URL and publishable key baked in.
+The deployed demo build may contain a Supabase project URL and publishable/anon key. These are client-side configuration values, not authorization controls. Enforce access with reviewed RLS policies; never embed a service-role key in a browser or mobile build.
 
 ## Android app (`mobile/`)
 
@@ -178,3 +167,18 @@ npx expo export --platform android   # verify the production JS bundle builds
 - Sample document files are not seeded; upload real PDFs/documents from the web or Android app to demo the flow.
 - The Android icons/splash are template placeholders, and no APK has been built here (EAS build is a cloud step).
 - Deep-link password reset inside the Android app is not implemented; the email link opens the web reset page.
+
+
+## Release and security gate
+
+Doc-Vault models highly sensitive legal and investigative records. The current repository includes synthetic demo cases and seeded demonstration identities; it is a portfolio/demo implementation, not a certified case-management product. Before any real deployment:
+
+- use a dedicated Supabase project and remove/disable all seeded demo identities;
+- rotate any credentials that were ever shared or reused outside the demo;
+- keep email confirmation and MFA policies appropriate to the deployment;
+- independently review every RLS policy, SECURITY DEFINER function, storage policy and RPC grant against adversarial test cases;
+- verify that audit-chain writes cannot be bypassed by privileged application paths;
+- test backup, retention, incident response and access revocation procedures;
+- never upload real case files, witness data or personal information to the public demo.
+
+A publishable Supabase key is expected in client apps; it is not a substitute for database authorization. The service-role key must remain server-side.
