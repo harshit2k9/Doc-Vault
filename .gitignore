@@ -35,3 +35,9 @@ scripts/.pooler-cache.json
 .env.*
 !.env.example
 mobile/.env
+
+# Environment files (never commit real keys)
+.env
+.env.*
+!.env.example
+mobile/.env
