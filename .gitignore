@@ -29,3 +29,9 @@ Thumbs.db
 .wrangler/
 freebuff.wrangler.jsonc
 scripts/.pooler-cache.json
+
+# Environment files (never commit real keys)
+.env
+.env.*
+!.env.example
+mobile/.env
