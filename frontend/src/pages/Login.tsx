@@ -5,6 +5,7 @@ import AuthShell from '../components/AuthShell'
 import { Alert } from '../components/ui'
 import { useAuth } from '../lib/auth'
 import { friendlyDbError } from '../lib/utils'
+import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../lib/constants'
 
 interface LoginLocationState {
   registered?: boolean
@@ -47,6 +48,12 @@ export default function Login() {
     } finally {
       setBusy(false)
     }
+  }
+
+  const useDemoAccount = (email: string) => {
+    setEmail(email)
+    setPassword(DEMO_PASSWORD)
+    setError('')
   }
 
   return (
@@ -123,6 +130,19 @@ export default function Login() {
         </form>
       </div>
 
+      <div className="demo-box">
+        <strong>Prototype demo accounts</strong>
+        <p>Use any sample identity below. Password for all demo accounts: <code>{DEMO_PASSWORD}</code></p>
+        <div className="demo-account-list">
+          {DEMO_ACCOUNTS.map((account) => (
+            <button key={account.email} type="button" className="demo-account"
+              onClick={() => useDemoAccount(account.email)}>
+              <span>{account.label}</span><code>{account.email}</code>
+            </button>
+          ))}
+        </div>
+        <small>Demo only. Use synthetic data; do not upload real or sensitive documents.</small>
+      </div>
 
       <div className="auth-foot">
         New to Doc-Vault? <Link to="/register">Create an account</Link> · <Link to="/">Back to home</Link>
