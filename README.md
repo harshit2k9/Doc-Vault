@@ -11,6 +11,10 @@ forensic reports, witness statements, charge sheets, court filings, legal notice
 > named `doc-vault` was created with the assigned URL shown above (site id `5d7c9a2e-4b61-4f83-9a10-2c6e8f4b7d31`,
 > also stored in [`site.json`](site.json)).
 
+## Security status
+
+The repository previously contained a shared password for seeded demonstration accounts. The login UI no longer publishes demo credentials, and the migration `supabase/migrations/20261228000100_revoke_shared_demo_passwords.sql` invalidates passwords and active sessions for those seeded accounts. **Apply this migration to the linked Supabase project before treating the deployment as publicly accessible.** Provision separate accounts with unique passwords through the normal recovery/admin workflow. The historical value may remain in Git commit history and must be treated as compromised.
+
 ## Features
 
 | Area | What it does |
