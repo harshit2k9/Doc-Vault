@@ -110,6 +110,19 @@ cd frontend && VITE_SUPABASE_URL=... VITE_SUPABASE_ANON_KEY=... npm run build
 
 The deployed demo build may contain a Supabase project URL and publishable/anon key. These are client-side configuration values, not authorization controls. Enforce access with reviewed RLS policies; never embed a service-role key in a browser or mobile build.
 
+## Cloudflare Pages (static website deployment)
+
+The web client is a static React + Vite SPA and can be hosted on Cloudflare Pages; Supabase remains the database, authentication and storage backend.
+
+Configure the Pages project with:
+
+- **Root directory:** `frontend`
+- **Build command:** `npm ci && npm run build`
+- **Build output directory:** `dist`
+- **Environment variables:** `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (publishable/anon key only)
+
+The `frontend/public/_redirects` file provides the SPA fallback for React Router routes. Do not put a Supabase service-role key in Pages environment variables exposed to the client.
+
 ## Android app (`mobile/`)
 
 React Native + Expo TypeScript app. It talks directly to the same Supabase project; all access rules are the same
@@ -124,22 +137,15 @@ npx tsc --noEmit            # typecheck
 npx expo export --platform android   # verify the production JS bundle builds
 ```
 
-- Without `EXPO_PUBLIC_*` variables the app opens a one-time **Connect Supabase** screen (project URL + anon key,
-  stored with AsyncStorage on the device).
-- To build an installable APK/AAB, use EAS:
-
-  ```bash
-  npx eas-cli@latest build -p android --profile preview   # APK for testing
-  npx eas-cli@latest build -p android --profile production
-  ```
-
-  `app.json` sets the Android package to `site.freebuff.docvault` and app name `Doc-Vault`.
-- The app icons are still the Expo template placeholders (`mobile/assets/`); replace them before a production release.
-- Forgot password on Android sends the reset email (redirect to the web `/reset-password` page) and the user completes
-  the reset in a browser.
-- Uploads from Android: the file is read from the document picker, SHA-256 is computed on the device with
-  `expo-crypto`, then the bytes are uploaded to the `documents` bucket at `cases/{caseId}/{docId}/v1/{file}` and
-  registered with the `create_document` RPC. Limit 50 MB.
+- Without `EXPO_PUBLIC_*` variables the app opens a one-time **Connect Supabase** screen (project URL + anon key, stored with AsyncStorage on the device).
+- `app.json` sets the Android package to `site.freebuff.docvault` and app name `Doc-Vault`.
+- GitHub Actions builds an installable APK using Expo prebuild + Android Gradle; no EAS token or paid build service is required. Workflow: `.github/workflows/android-apk.yml`.
+- Pull requests and manual runs upload a `Doc-Vault.apk` workflow artifact. Pushing a version tag such as `v1.0.0` builds the APK and publishes it as a GitHub Release asset.
+- Website download URL: <https://github.com/harshit2k9/Doc-Vault/releases/latest/download/Doc-Vault.apk>.
+- The automated build currently uses Android debug signing for sideload testing. It is not a Play Store production signing setup; production distribution should use a persistent private signing key stored only in GitHub Actions secrets.
+- Run `bash scripts/generate-icons.sh` from `mobile/` to regenerate the custom Doc-Vault app, adaptive, splash and favicon assets locally.
+- Forgot password on Android sends the reset email (redirect to the web `/reset-password` page) and the user completes the reset in a browser.
+- Uploads from Android: the file is read from the document picker, SHA-256 is computed on the device with `expo-crypto`, then the bytes are uploaded to the `documents` bucket at `cases/{caseId}/{docId}/v1/{file}` and registered with the `create_document` RPC. Limit 50 MB.
 
 ## Security model (summary)
 
