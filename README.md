@@ -1,6 +1,6 @@
 # Doc-Vault — Secure Digital Document Management System
 
-A secure document management system for legal and investigation records: FIRs, case reports, evidence records,
+A prototype document-management system for exploring legal and investigation workflows: FIRs, case reports, evidence records,
 forensic reports, witness statements, charge sheets, court filings, legal notices and judgments.
 
 - **Web app (React + Vite + TypeScript):** deployed on Freebuff Sites at <https://doc-vault-3et311.freebuff.site>
@@ -10,10 +10,6 @@ forensic reports, witness statements, charge sheets, court filings, legal notice
 > The requested hostname `doc-vault.freebuff.site` was not available to Freebuff Sites for this account; the site
 > named `doc-vault` was created with the assigned URL shown above (site id `5d7c9a2e-4b61-4f83-9a10-2c6e8f4b7d31`,
 > also stored in [`site.json`](site.json)).
-
-## Security status
-
-The repository previously contained a shared password for seeded demonstration accounts. The login UI no longer publishes demo credentials, and the migration `supabase/migrations/20261228000100_revoke_shared_demo_passwords.sql` invalidates passwords and active sessions for those seeded accounts. **Apply this migration to the linked Supabase project before treating the deployment as publicly accessible.** Provision separate accounts with unique passwords through the normal recovery/admin workflow. The historical value may remain in Git commit history and must be treated as compromised.
 
 ## Features
 
@@ -83,7 +79,7 @@ site.json                 Freebuff Sites id and URLs
 
 ### Seeded demonstration identities
 
-The seed migration creates demonstration users with a shared, repository-documented password. The repository is public, so treat those identities as compromised examples: never reuse them in a live environment. Prefer a fresh Supabase project, remove or disable seeded identities before exposing the app, and provision unique credentials through the Auth dashboard. Do not publish working credentials in documentation.
+The seed migration creates public prototype identities that share the demo password shown on the login screen. These credentials are intentionally public to let reviewers explore the prototype. Use synthetic records only; never upload real personal, legal, financial or investigative documents. This is not a production case-management system.
 
 ## Web app
 
@@ -151,6 +147,10 @@ npx expo export --platform android   # verify the production JS bundle builds
 - Forgot password on Android sends the reset email (redirect to the web `/reset-password` page) and the user completes the reset in a browser.
 - Uploads from Android: the file is read from the document picker, SHA-256 is computed on the device with `expo-crypto`, then the bytes are uploaded to the `documents` bucket at `cases/{caseId}/{docId}/v1/{file}` and registered with the `create_document` RPC. Limit 50 MB.
 
+## Prototype security boundaries
+
+This project is a portfolio prototype. Its role-based access controls and audit features are demonstrative and have not been independently certified or assessed for real-world legal/investigative use. The public demo password is intentionally shared. Do not reuse it elsewhere or place sensitive data in this hosted demo.
+
 ## Security model (summary)
 
 - **No service-role key anywhere on the client.** All access goes through the anon/publishable key and the signed-in
@@ -173,7 +173,7 @@ npx expo export --platform android   # verify the production JS bundle builds
 ## Known limitations / next steps
 
 - Run the migrations (step 2 above) before signing in; until then Auth works but the app tables do not exist.
-- Replace or disable the seeded demo accounts and the shared demo password for any non-demo deployment.
+- Keep the shared credentials confined to the synthetic-data prototype. For any separate deployment, provision unique accounts and credentials.
 - Sample document files are not seeded; upload real PDFs/documents from the web or Android app to demo the flow.
 - The Android icons/splash are template placeholders, and no APK has been built here (EAS build is a cloud step).
 - Deep-link password reset inside the Android app is not implemented; the email link opens the web reset page.
