@@ -145,3 +145,16 @@ export const ACTION_LABEL: Record<string, string> = {
 
 export const SESSION_TIMEOUT_KEY = 'docvault.sessionTimeMinutes'
 export const DEFAULT_TIMEOUT_MINUTES = 15
+
+export const DEMO_PASSWORD = 'DocVault@2026'
+export const DEMO_ACCOUNTS = [
+  { label: 'Administrator', email: 'admin@docvault.gov.in' },
+  { label: 'Investigating Officer', email: 'io@docvault.gov.in' },
+  { label: 'Inspector', email: 'inspector@docvault.gov.in' },
+  { label: 'Forensic Specialist', email: 'forensic@docvault.gov.in' },
+  { label: 'Legal Officer', email: 'legal@docvault.gov.in' },
+  { label: 'Judicial Officer', email: 'judicial@docvault.gov.in' },
+  { label: 'Auditor', email: 'auditor@docvault.gov.in' },
+  { label: 'Public User', email: 'public@docvault.gov.in' },
+  { label: 'Pending Approval', email: 'pending@docvault.gov.in' },
+] as const
