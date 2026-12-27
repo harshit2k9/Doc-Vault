@@ -137,23 +137,15 @@ npx tsc --noEmit            # typecheck
 npx expo export --platform android   # verify the production JS bundle builds
 ```
 
-- Without `EXPO_PUBLIC_*` variables the app opens a one-time **Connect Supabase** screen (project URL + anon key,
-  stored with AsyncStorage on the device).
-- GitHub Actions builds an installable Android APK from the repository using Expo prebuild + Android Gradle; no EAS token or paid build service is required. The workflow is `.github/workflows/android-apk.yml`.
+- Without `EXPO_PUBLIC_*` variables the app opens a one-time **Connect Supabase** screen (project URL + anon key, stored with AsyncStorage on the device).
+- `app.json` sets the Android package to `site.freebuff.docvault` and app name `Doc-Vault`.
+- GitHub Actions builds an installable APK using Expo prebuild + Android Gradle; no EAS token or paid build service is required. Workflow: `.github/workflows/android-apk.yml`.
 - Pull requests and manual runs upload a `Doc-Vault.apk` workflow artifact. Pushing a version tag such as `v1.0.0` builds the APK and publishes it as a GitHub Release asset.
 - Website download URL: <https://github.com/harshit2k9/Doc-Vault/releases/latest/download/Doc-Vault.apk>.
-- The automated build currently uses Android's debug signing configuration for sideload testing. It is not a Play Store production signing setup; production distribution should use a persistent private signing key stored only in GitHub Actions secrets.
-- Run `bash scripts/generate-icons.sh` in `mobile/` to regenerate the custom Doc-Vault app, adaptive, splash and favicon assets locally.
-  `app.json` sets the Android package to `site.freebuff.docvault` and app name `Doc-Vault`.
-- GitHub Actions builds an installable Android APK from the repository using the Expo prebuild + Android Gradle toolchain; no EAS token or paid build service is required. The workflow is `.github/workflows/android-apk.yml`.
-- Pull requests and manual runs upload a `Doc-Vault.apk` workflow artifact. Pushing a version tag such as `v1.0.0` builds the APK and publishes it as a GitHub Release asset.
-- Website download URL: <https://github.com/harshit2k9/Doc-Vault/releases/latest/download/Doc-Vault.apk>.
-- The automated build currently uses Android's debug signing configuration for straightforward sideload testing. It is not a Play Store production signing setup; production distribution should use a persistent private signing key stored only in GitHub Actions secrets.
-- Forgot password on Android sends the reset email (redirect to the web `/reset-password` page) and the user completes
-  the reset in a browser.
-- Uploads from Android: the file is read from the document picker, SHA-256 is computed on the device with
-  `expo-crypto`, then the bytes are uploaded to the `documents` bucket at `cases/{caseId}/{docId}/v1/{file}` and
-  registered with the `create_document` RPC. Limit 50 MB.
+- The automated build currently uses Android debug signing for sideload testing. It is not a Play Store production signing setup; production distribution should use a persistent private signing key stored only in GitHub Actions secrets.
+- Run `bash scripts/generate-icons.sh` from `mobile/` to regenerate the custom Doc-Vault app, adaptive, splash and favicon assets locally.
+- Forgot password on Android sends the reset email (redirect to the web `/reset-password` page) and the user completes the reset in a browser.
+- Uploads from Android: the file is read from the document picker, SHA-256 is computed on the device with `expo-crypto`, then the bytes are uploaded to the `documents` bucket at `cases/{caseId}/{docId}/v1/{file}` and registered with the `create_document` RPC. Limit 50 MB.
 
 ## Security model (summary)
 
