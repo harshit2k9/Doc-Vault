@@ -5,6 +5,19 @@ import { getSupabase } from '../supabase';
 import { colors } from '../theme';
 import { friendlyAuthError } from '../utils';
 
+const DEMO_PASSWORD = 'DocVault@2026';
+const DEMO_ACCOUNTS = [
+  { label: 'Administrator', email: 'admin@docvault.gov.in' },
+  { label: 'Investigating Officer', email: 'io@docvault.gov.in' },
+  { label: 'Inspector', email: 'inspector@docvault.gov.in' },
+  { label: 'Forensic Specialist', email: 'forensic@docvault.gov.in' },
+  { label: 'Legal Officer', email: 'legal@docvault.gov.in' },
+  { label: 'Judicial Officer', email: 'judicial@docvault.gov.in' },
+  { label: 'Auditor', email: 'auditor@docvault.gov.in' },
+  { label: 'Public User', email: 'public@docvault.gov.in' },
+  { label: 'Pending Approval', email: 'pending@docvault.gov.in' },
+];
+
 const WEB_URL = 'https://doc-vault-3et311.freebuff.site';
 
 export default function LoginScreen({ onSignIn }: { onSignIn: (email: string, password: string) => Promise<void> }) {
@@ -52,6 +65,12 @@ export default function LoginScreen({ onSignIn }: { onSignIn: (email: string, pa
     }
   };
 
+  const useDemoAccount = (demoEmail: string) => {
+    setEmail(demoEmail);
+    setPassword(DEMO_PASSWORD);
+    setError('');
+  };
+
   return (
     <Screen>
       <View style={styles.hero}>
@@ -95,6 +114,18 @@ export default function LoginScreen({ onSignIn }: { onSignIn: (email: string, pa
         </Pressable>
       </View>
 
+      <View style={styles.demoCard}>
+        <Text style={styles.demoTitle}>Prototype demo accounts</Text>
+        <Text style={styles.demoPassword}>Shared demo password: {DEMO_PASSWORD}</Text>
+        {DEMO_ACCOUNTS.map((account) => (
+          <Pressable key={account.email} onPress={() => useDemoAccount(account.email)} style={styles.demoAccount}>
+            <Text style={styles.demoAccountLabel}>{account.label}</Text>
+            <Text style={styles.demoEmail}>{account.email}</Text>
+          </Pressable>
+        ))}
+        <Text style={styles.demoNote}>Demo only. Use synthetic data; do not upload real or sensitive documents.</Text>
+      </View>
+
       <Pressable onPress={() => void Linking.openURL(`${WEB_URL}/register`)} style={styles.footRow}>
         <Text style={styles.footText}>
           New officer? <Text style={styles.link}>Create an account on the website</Text>
@@ -129,6 +160,13 @@ const styles = StyleSheet.create({
   title: { color: colors.text, fontSize: 20, fontWeight: '800' },
   sub: { color: colors.muted, fontSize: 13, marginTop: 4, marginBottom: 16 },
   info: { color: '#a7f3d0', fontSize: 13, marginBottom: 10 },
+  demoCard: { marginTop: 16, padding: 14, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  demoTitle: { color: colors.text, fontSize: 15, fontWeight: '800', marginBottom: 6 },
+  demoPassword: { color: colors.text2, fontSize: 12, marginBottom: 8 },
+  demoAccount: { paddingVertical: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  demoAccountLabel: { color: colors.text, fontSize: 13, fontWeight: '700' },
+  demoEmail: { color: colors.brand, fontSize: 12, marginTop: 2 },
+  demoNote: { color: colors.muted, fontSize: 11, marginTop: 8 },
   linkRow: { marginTop: 14, alignItems: 'center' },
   link: { color: colors.brand, fontWeight: '700', fontSize: 13.5 },
   footRow: { marginTop: 16, alignItems: 'center' },
