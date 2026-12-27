@@ -139,19 +139,16 @@ npx expo export --platform android   # verify the production JS bundle builds
 
 - Without `EXPO_PUBLIC_*` variables the app opens a one-time **Connect Supabase** screen (project URL + anon key,
   stored with AsyncStorage on the device).
-- To build an installable APK/AAB, use EAS:
-
-  ```bash
-  npx eas-cli@latest build -p android --profile preview   # APK for testing
-  npx eas-cli@latest build -p android --profile production
-  ```
-
+- GitHub Actions builds an installable Android APK from the repository using Expo prebuild + Android Gradle; no EAS token or paid build service is required. The workflow is `.github/workflows/android-apk.yml`.
+- Pull requests and manual runs upload a `Doc-Vault.apk` workflow artifact. Pushing a version tag such as `v1.0.0` builds the APK and publishes it as a GitHub Release asset.
+- Website download URL: <https://github.com/harshit2k9/Doc-Vault/releases/latest/download/Doc-Vault.apk>.
+- The automated build currently uses Android's debug signing configuration for sideload testing. It is not a Play Store production signing setup; production distribution should use a persistent private signing key stored only in GitHub Actions secrets.
+- Run `bash scripts/generate-icons.sh` in `mobile/` to regenerate the custom Doc-Vault app, adaptive, splash and favicon assets locally.
   `app.json` sets the Android package to `site.freebuff.docvault` and app name `Doc-Vault`.
 - GitHub Actions builds an installable Android APK from the repository using the Expo prebuild + Android Gradle toolchain; no EAS token or paid build service is required. The workflow is `.github/workflows/android-apk.yml`.
 - Pull requests and manual runs upload a `Doc-Vault.apk` workflow artifact. Pushing a version tag such as `v1.0.0` builds the APK and publishes it as a GitHub Release asset.
 - Website download URL: <https://github.com/harshit2k9/Doc-Vault/releases/latest/download/Doc-Vault.apk>.
 - The automated build currently uses Android's debug signing configuration for straightforward sideload testing. It is not a Play Store production signing setup; production distribution should use a persistent private signing key stored only in GitHub Actions secrets.
-- The app icons are still the Expo template placeholders (`mobile/assets/`); replace them before a production release.
 - Forgot password on Android sends the reset email (redirect to the web `/reset-password` page) and the user completes
   the reset in a browser.
 - Uploads from Android: the file is read from the document picker, SHA-256 is computed on the device with
