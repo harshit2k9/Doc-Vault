@@ -4,7 +4,6 @@ import { ArrowRight, Eye, EyeOff, KeyRound, Lock, Mail } from 'lucide-react'
 import AuthShell from '../components/AuthShell'
 import { Alert } from '../components/ui'
 import { useAuth } from '../lib/auth'
-import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../lib/constants'
 import { friendlyDbError } from '../lib/utils'
 
 interface LoginLocationState {
@@ -124,31 +123,6 @@ export default function Login() {
         </form>
       </div>
 
-      <details className="demo-box">
-        <summary>
-          <KeyRound size={14} /> Demo accounts (password: <span className="mono">{DEMO_PASSWORD}</span>)
-        </summary>
-        <div className="demo-list">
-          {DEMO_ACCOUNTS.map((acc) => (
-            <button
-              key={acc.email}
-              type="button"
-              className="demo-item"
-              onClick={() => {
-                setEmail(acc.email)
-                setPassword(DEMO_PASSWORD)
-                setError('')
-              }}
-            >
-              <span>
-                <strong>{acc.label}</strong>
-                <small>{acc.note}</small>
-              </span>
-              <span className="demo-email">{acc.email}</span>
-            </button>
-          ))}
-        </div>
-      </details>
 
       <div className="auth-foot">
         New to Doc-Vault? <Link to="/register">Create an account</Link> · <Link to="/">Back to home</Link>
