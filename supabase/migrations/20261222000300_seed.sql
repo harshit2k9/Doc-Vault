@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Doc-Vault : Secure Digital Document Management System
 -- Migration 0003 : reference data + demo accounts / cases
--- Demo password for every @docvault.gov.in account : DocVault@2026
+-- Seeded demo users receive random, undisclosed passwords. Provision access separately.
 -- ============================================================================
 
 insert into public.departments (id, name, code, kind) values
@@ -13,7 +13,7 @@ insert into public.departments (id, name, code, kind) values
   ('a1000000-0000-4000-8000-000000000006', 'Audit & Compliance Cell', 'AUDIT', 'oversight')
 on conflict (id) do nothing;
 
--- Demo auth users (password : DocVault@2026) --------------------------------
+-- Demo auth users (random password hashes; provision access separately) -------
 insert into auth.users
   (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
    raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
@@ -24,7 +24,7 @@ select
   'authenticated',
   'authenticated',
   v.email,
-  extensions.crypt('DocVault@2026', extensions.gen_salt('bf')),
+  extensions.crypt(extensions.gen_random_uuid()::text, extensions.gen_salt('bf')),
   now(),
   '{"provider":"email","providers":["email"]}'::jsonb,
   jsonb_build_object(
