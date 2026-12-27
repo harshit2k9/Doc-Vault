@@ -24,7 +24,7 @@ select
   'authenticated',
   'authenticated',
   v.email,
-  extensions.crypt(extensions.gen_random_uuid()::text, extensions.gen_salt('bf')),
+  extensions.crypt(gen_random_uuid()::text, extensions.gen_salt('bf')),
   now(),
   '{"provider":"email","providers":["email"]}'::jsonb,
   jsonb_build_object(
