@@ -5,14 +5,7 @@ import { getSupabase } from '../supabase';
 import { colors } from '../theme';
 import { friendlyAuthError } from '../utils';
 
-const WEB_URL = 'https://doc-vault.freebuff.site';
-const DEMO_PASSWORD = 'DocVault@2026';
-const DEMO_ACCOUNTS = [
-  { label: 'Administrator', email: 'admin@docvault.gov.in' },
-  { label: 'Investigating Officer', email: 'io@docvault.gov.in' },
-  { label: 'Forensic Specialist', email: 'forensic@docvault.gov.in' },
-  { label: 'Public User', email: 'public@docvault.gov.in' },
-];
+const WEB_URL = 'https://doc-vault-3et311.freebuff.site';
 
 export default function LoginScreen({ onSignIn }: { onSignIn: (email: string, password: string) => Promise<void> }) {
   const [email, setEmail] = useState('');
@@ -102,24 +95,6 @@ export default function LoginScreen({ onSignIn }: { onSignIn: (email: string, pa
         </Pressable>
       </View>
 
-      <View style={styles.demoCard}>
-        <Text style={styles.demoTitle}>Demo accounts · password {DEMO_PASSWORD}</Text>
-        {DEMO_ACCOUNTS.map((acc) => (
-          <Pressable
-            key={acc.email}
-            style={styles.demoItem}
-            onPress={() => {
-              setEmail(acc.email);
-              setPassword(DEMO_PASSWORD);
-              setError('');
-            }}
-          >
-            <Text style={styles.demoLabel}>{acc.label}</Text>
-            <Text style={styles.demoEmail}>{acc.email}</Text>
-          </Pressable>
-        ))}
-      </View>
-
       <Pressable onPress={() => void Linking.openURL(`${WEB_URL}/register`)} style={styles.footRow}>
         <Text style={styles.footText}>
           New officer? <Text style={styles.link}>Create an account on the website</Text>
@@ -156,18 +131,6 @@ const styles = StyleSheet.create({
   info: { color: '#a7f3d0', fontSize: 13, marginBottom: 10 },
   linkRow: { marginTop: 14, alignItems: 'center' },
   link: { color: colors.brand, fontWeight: '700', fontSize: 13.5 },
-  demoCard: {
-    marginTop: 16,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 16,
-    padding: 14,
-  },
-  demoTitle: { color: colors.text2, fontSize: 12.5, fontWeight: '700', marginBottom: 6 },
-  demoItem: { paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
-  demoLabel: { color: colors.text, fontSize: 13, fontWeight: '600' },
-  demoEmail: { color: '#9dc2ff', fontSize: 12, fontFamily: 'monospace', marginTop: 1 },
   footRow: { marginTop: 16, alignItems: 'center' },
   footText: { color: colors.muted, fontSize: 13, textAlign: 'center' },
 });
