@@ -3,7 +3,7 @@
 -- Each account must be assigned a unique password through the normal recovery flow.
 
 update auth.users
-set encrypted_password = extensions.crypt(extensions.gen_random_uuid()::text, extensions.gen_salt('bf')),
+set encrypted_password = extensions.crypt(gen_random_uuid()::text, extensions.gen_salt('bf')),
     updated_at = now()
 where id in (
   'b1000000-0000-4000-8000-000000000001'::uuid,
