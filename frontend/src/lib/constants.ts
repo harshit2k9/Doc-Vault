@@ -143,16 +143,5 @@ export const ACTION_LABEL: Record<string, string> = {
   REPORT_VIEWED: 'Report viewed',
 }
 
-export const DEMO_ACCOUNTS: { label: string; email: string; note: string }[] = [
-  { label: 'Administrator', email: 'admin@docvault.gov.in', note: 'Approvals, full access' },
-  { label: 'Investigating Officer', email: 'io@docvault.gov.in', note: 'CIU case files' },
-  { label: 'Forensic Specialist', email: 'forensic@docvault.gov.in', note: 'Forensic reports' },
-  { label: 'Judicial Officer', email: 'judicial@docvault.gov.in', note: 'Court records' },
-  { label: 'Auditor', email: 'auditor@docvault.gov.in', note: 'Read-only oversight' },
-  { label: 'Public User', email: 'public@docvault.gov.in', note: 'Public judgments only' },
-]
-
-export const DEMO_PASSWORD = 'DocVault@2026'
-
 export const SESSION_TIMEOUT_KEY = 'docvault.sessionTimeMinutes'
 export const DEFAULT_TIMEOUT_MINUTES = 15
