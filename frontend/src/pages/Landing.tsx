@@ -5,6 +5,7 @@ import {
   Building2,
   CheckCircle2,
   Database,
+  Download,
   FileCheck2,
   FileText,
   Fingerprint,
@@ -124,6 +125,13 @@ export default function Landing() {
             <Link className="btn btn-secondary" to="/register">
               Request an account
             </Link>
+            <a
+              className="btn btn-secondary"
+              href="https://github.com/harshit2k9/Doc-Vault/releases/latest/download/Doc-Vault.apk"
+              aria-label="Download the latest Doc-Vault Android APK"
+            >
+              <Download size={16} /> Download Android APK
+            </a>
           </div>
           <div className="lp-trust">
             <span>
@@ -360,6 +368,7 @@ export default function Landing() {
           <Link to="/login">Sign in</Link>
           <Link to="/register">Register</Link>
           <Link to="/forgot-password">Forgot password</Link>
+          <a href="https://github.com/harshit2k9/Doc-Vault/releases/latest/download/Doc-Vault.apk">Download Android APK</a>
         </div>
       </footer>
     </div>
